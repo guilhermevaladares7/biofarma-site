@@ -4,20 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Biofarma Farmácia de Manipulação | Centro de Caratinga - MG</title>
-<meta name="description" content="Farmácia de manipulação no Centro de Caratinga. Medicamentos sob prescrição, dermatológicos, vitaminas e fitoterápicos preparados no nosso laboratório. Peça seu orçamento pelo WhatsApp.">
+<meta name="description" content="Farmácia de manipulação no Centro de Caratinga desde 2010. Envie a foto da receita pelo WhatsApp e receba o orçamento da sua fórmula.">
+<link rel="canonical" href="https://biofarmacaratinga.com.br/">
 <meta property="og:title" content="Biofarma Farmácia de Manipulação">
-<meta property="og:description" content="Sua fórmula preparada sob medida, no Centro de Caratinga.">
+<meta property="og:description" content="Sua receita, feita sob medida no Centro de Caratinga.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="img/fachada.jpg">
+<meta property="og:url" content="https://biofarmacaratinga.com.br/">
+<meta property="og:image" content="https://biofarmacaratinga.com.br/img/fachada.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#f5f3ee">
 <link rel="icon" href="img/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fontes/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<script>document.documentElement.classList.add("js");</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Pharmacy",
   "name": "Biofarma Farmácia de Manipulação",
+  "url": "https://biofarmacaratinga.com.br/",
+  "logo": "https://biofarmacaratinga.com.br/img/logo.png",
+  "image": "https://biofarmacaratinga.com.br/img/fachada.jpg",
+  "description": "Farmácia de manipulação no Centro de Caratinga - MG desde 2010.",
+  "foundingDate": "2010-08-02",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Rua Raul Soares, 15 - Centro",
@@ -25,603 +35,722 @@
     "addressRegion": "MG",
     "addressCountry": "BR"
   },
-  "telephone": "+55 33 3321-0000",
-  "sameAs": ["https://www.instagram.com/biof_arma/"]
+  "telephone": ["+55 33 3321-0000", "+55 33 3321-1221", "+55 33 98424-6633"],
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "18:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "12:00" }
+  ],
+  "sameAs": ["https://www.instagram.com/biofarma_caratinga/"]
 }
 </script>
 <style>
-  :root {
-    --azul: #1d3bc6;
-    --azul-escuro: #08113a;
-    --ceu: #edf2ff;
-    --capsula: #9db7ff;
-    --texto: #13204a;
-    --cinza: #56627f;
-    --linha: #d8e0f5;
-    --zap: #1a9e52;
-    --ambar: #f4b740;
-    --titulo: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-    --corpo: "Figtree", "Segoe UI", system-ui, sans-serif;
-    --colmeia-azul: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%231d3bc6' stroke-opacity='.10' stroke-width='2'/%3E%3C/svg%3E");
-    --colmeia-clara: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%239db7ff' stroke-opacity='.22' stroke-width='2'/%3E%3C/svg%3E");
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
-  body { margin: 0; font-family: var(--corpo); color: var(--texto); background: #fff; font-size: 17px; line-height: 1.65; }
-  img { max-width: 100%; display: block; }
-  a { color: var(--azul); }
-  h1, h2, h3 { font-family: var(--titulo); line-height: 1.1; margin: 0; letter-spacing: -0.02em; }
-  h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 800; margin-bottom: 14px; }
-  h3 { font-size: 1.2rem; font-weight: 600; }
-  p { margin: 0 0 14px; }
-  :focus-visible { outline: 3px solid var(--ambar); outline-offset: 3px; border-radius: 6px; }
-  .container { width: min(1120px, 100% - 40px); margin: 0 auto; }
-  section { padding: 88px 0; }
-  .sobre + .qualidade { padding-top: 0; }
-  .intro { color: var(--cinza); max-width: 58ch; font-size: 1.05rem; }
+  section { scroll-margin-top: 84px; }
+  .secao { padding: clamp(110px, 12vw, 200px) 0; }
 
-  .preencher { border: 2px dashed var(--ambar); background: rgba(244,183,64,.12); border-radius: 8px; padding: 8px 12px; }
+  .heroi { padding: clamp(28px, 4vw, 56px) 0 clamp(48px, 6vw, 88px); }
+  .heroi .moldura { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 88px); align-items: end; }
+  .heroi h1 { max-width: 11.5em; }
+  .heroi .apoio { margin-top: 36px; max-width: 34em; font-size: clamp(1.125rem, 1.35vw, 1.375rem); line-height: 1.5; }
+  .heroi .acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+  .heroi .fatos { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 18px 48px; margin-top: clamp(48px, 6vw, 88px); font-size: var(--nota); }
+  .heroi .fatos strong { display: block; font-weight: 600; font-size: 1rem; }
+  .heroi .fatos strong.status { display: flex; }
+  .status { display: inline-flex; align-items: center; gap: 8px; }
+  .status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #b9b3a6; flex: none; }
+  .status.aberto::before { background: #1f9d55; box-shadow: 0 0 0 0 rgba(31,157,85,.5); animation: pulso 2.2s ease-out infinite; }
+  @keyframes pulso { 0% { box-shadow: 0 0 0 0 rgba(31,157,85,.45); } 70% { box-shadow: 0 0 0 9px rgba(31,157,85,0); } 100% { box-shadow: 0 0 0 0 rgba(31,157,85,0); } }
+  .heroi figure { margin: 0; height: clamp(520px, calc(100svh - 84px - clamp(76px, 10vw, 144px)), 920px); overflow: hidden; border-radius: 0 0 999px 999px; position: relative; background: var(--papel-2); }
+  .heroi figure img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; transform: scale(1.12); transition: transform 2.6s var(--curva); }
+  .aberto .heroi figure img { transform: scale(1); }
+  .heroi figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 120px 28px 40px; text-align: center; color: var(--branco); font-size: var(--nota); background: linear-gradient(180deg, rgba(8,17,58,0), rgba(8,17,58,.55)); }
+  .js .heroi .texto > * { opacity: 0; transform: translateY(30px); transition: opacity .9s var(--curva), transform 1s var(--curva); }
+  .js.aberto .heroi .texto > * { opacity: 1; transform: none; }
+  .js.aberto .heroi .texto > :nth-child(2) { transition-delay: .1s; }
+  .js.aberto .heroi .texto > :nth-child(3) { transition-delay: .2s; }
+  .js.aberto .heroi .texto > :nth-child(4) { transition-delay: .3s; }
 
-  .botao { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 26px; border-radius: 999px; font-weight: 700; font-size: 1rem; text-decoration: none; border: 2px solid transparent; cursor: pointer; font-family: var(--corpo); transition: transform .15s, background .15s; }
-  .botao:hover { transform: translateY(-2px); }
-  .botao-azul { background: var(--azul); color: #fff; }
-  .botao-azul:hover { background: #1834a3; }
-  .botao-zap { background: var(--zap); color: #fff; }
-  .botao-zap:hover { background: #168a47; }
-  .botao-claro { background: #fff; color: var(--azul); border-color: var(--linha); }
-
-  .topo { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linha); }
-  .topo .container { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 20px; }
-  .logo { display: flex; align-items: center; text-decoration: none; color: var(--azul); font-family: var(--titulo); font-weight: 800; font-size: 1.3rem; }
-  .logo img { height: 46px; width: auto; }
-  .menu { display: flex; align-items: center; gap: 26px; }
-  .menu a { text-decoration: none; color: var(--texto); font-weight: 600; font-size: .95rem; }
-  .menu a:hover { color: var(--azul); }
-  .menu .botao { padding: 10px 20px; font-size: .92rem; color: #fff; }
-  .abrir-menu { display: none; background: none; border: 0; padding: 8px; cursor: pointer; }
-  .abrir-menu span { display: block; width: 24px; height: 2px; background: var(--texto); margin: 5px 0; border-radius: 2px; }
-
-  .hero { padding: 64px 0 72px; background: var(--colmeia-azul), linear-gradient(180deg, var(--ceu) 0%, #fff 100%); overflow: hidden; }
-  .hero .container { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 56px; }
-  .hero h1 { font-size: clamp(2.5rem, 6vw, 4.4rem); font-weight: 800; color: var(--azul-escuro); margin-bottom: 22px; }
-  .hero .intro { font-size: 1.15rem; margin-bottom: 30px; }
-  .acoes { display: flex; flex-wrap: wrap; gap: 12px; }
-  .moldura { position: relative; isolation: isolate; justify-self: center; width: min(360px, 100%); aspect-ratio: 9 / 15; }
-  .moldura .foto img { object-position: center 45%; }
-  .moldura .foto { position: absolute; inset: 0; border-radius: 999px; overflow: hidden; border: 10px solid #fff; box-shadow: 0 30px 60px rgba(12,28,79,.18); }
-  .moldura::before { content: ""; position: absolute; inset: -22px -38px 46% 38%; border-radius: 999px; background: var(--capsula); transform: rotate(-24deg); z-index: -1; opacity: .55; }
-  .selo { position: absolute; z-index: 2; left: -34px; bottom: 56px; background: #fff; border-radius: 16px; padding: 12px 16px; box-shadow: 0 14px 30px rgba(12,28,79,.14); font-size: .88rem; line-height: 1.35; max-width: 240px; white-space: nowrap; }
-  .selo strong { display: block; color: var(--azul); font-size: .95rem; }
-
-  .foto { background: linear-gradient(140deg, var(--capsula), var(--azul)); position: relative; }
-  .foto img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 1; }
-  .foto[data-legenda]::after { content: attr(data-legenda); position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; color: #fff; font-weight: 600; font-size: .9rem; opacity: .9; }
-
-  .faixa { background: var(--azul-escuro); color: #fff; padding: 28px 0; }
-  .faixa .container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-  .faixa small { display: block; color: var(--capsula); font-weight: 600; font-size: .82rem; margin-bottom: 2px; }
-  .faixa p { margin: 0; font-weight: 500; }
-  .faixa a { color: #fff; }
-
-  .sobre .container { display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; }
-  .cartao-farmaceutico { background: var(--colmeia-clara), var(--azul-escuro); color: #fff; border-radius: 28px; padding: 40px 36px; }
-  .cartao-farmaceutico small { color: var(--capsula); font-weight: 600; font-size: .85rem; display: block; margin-bottom: 8px; }
-  .cartao-farmaceutico h3 { font-size: 1.6rem; font-weight: 800; margin-bottom: 10px; }
-  .cartao-farmaceutico p { color: #c9d4f5; margin: 0 0 18px; }
-  .cartao-farmaceutico .preencher { color: #fff; display: inline-block; margin: 0; }
-
-  .qualidade .container { display: grid; grid-template-columns: .85fr 1.15fr; gap: 64px; align-items: center; }
-  .painel-frasco { background: var(--colmeia-clara), var(--azul); border-radius: 30px; padding: 16px; display: grid; place-items: center; justify-self: center; width: fit-content; max-width: 100%; }
-  .painel-frasco img { border-radius: 20px; box-shadow: 0 18px 36px rgba(8,17,58,.35); max-height: 560px; width: auto; max-width: 100%; }
-  .destaques { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 28px; margin-top: 28px; padding: 0; list-style: none; }
-  .destaques li { padding-left: 34px; position: relative; font-size: .97rem; color: var(--cinza); }
-  .destaques li::before { content: ""; position: absolute; left: 0; top: 7px; width: 22px; height: 10px; border-radius: 99px; background: linear-gradient(90deg, var(--azul) 50%, var(--azul-escuro) 50%); transform: rotate(-30deg); }
-  .destaques strong { display: block; font-size: 1rem; color: var(--texto); }
-
-  .servicos { background: var(--ceu); }
-  .lista-servicos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 56px; margin-top: 40px; }
-  .servico { display: grid; grid-template-columns: 54px 1fr; gap: 18px; padding: 26px 0; border-top: 1px solid var(--linha); }
-  .servico .icone { width: 54px; height: 54px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
-  .servico .icone span { width: 30px; height: 13px; border-radius: 99px; background: linear-gradient(90deg, var(--azul) 50%, var(--azul-escuro) 50%); }
-  .servico:nth-child(2n) .icone span { transform: rotate(-35deg); }
-  .servico:nth-child(3n) .icone span { transform: rotate(40deg); }
-  .servico h3 { margin-bottom: 6px; }
-  .servico p { margin: 0; color: var(--cinza); font-size: .97rem; }
-
-  .passos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin: 44px 0 0; padding: 0; list-style: none; counter-reset: passo; position: relative; }
-  .passos::before { content: ""; position: absolute; top: 27px; left: 28px; right: calc(25% - 46px); height: 2px; background: var(--linha); }
-  .passos li { position: relative; counter-increment: passo; }
-  .passos li::before { content: counter(passo); display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--azul); color: #fff; font-family: var(--titulo); font-weight: 800; font-size: 1.4rem; margin-bottom: 18px; position: relative; box-shadow: 0 0 0 8px #fff; }
+  .pedir { background: var(--papel-2); }
+  .pedir .moldura { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 120px); align-items: center; }
+  .pedir .apoio { margin-top: 28px; max-width: 30em; }
+  .passos { list-style: none; margin: 56px 0 0; padding: 0; display: grid; gap: 34px; }
+  .passos li { display: grid; grid-template-columns: 54px 1fr; gap: 20px; align-items: start; }
+  .passos .ponto { width: 54px; height: 54px; border-radius: 999px; background: var(--branco); display: grid; place-items: center; color: var(--royal); }
+  .passos .ponto svg { width: 26px; height: 26px; }
   .passos h3 { margin-bottom: 6px; }
-  .passos p { color: var(--cinza); font-size: .97rem; margin: 0; }
+  .passos p { color: var(--tinta-2); }
 
-  .orcamento { background: var(--colmeia-clara), var(--azul); color: #fff; }
-  .orcamento .container { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
-  .orcamento .intro { color: #dbe4ff; }
-  .orcamento .aviso { font-size: .9rem; color: var(--capsula); margin-top: 22px; }
-  .formulario { background: #fff; color: var(--texto); border-radius: 28px; padding: 32px; }
-  .formulario label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: 16px; }
-  .formulario input, .formulario textarea { width: 100%; margin-top: 6px; padding: 13px 14px; border: 1.5px solid var(--linha); border-radius: 12px; font: inherit; color: var(--texto); background: #fafbff; }
-  .formulario input:focus, .formulario textarea:focus { border-color: var(--azul); outline: none; background: #fff; }
-  .formulario .botao { width: 100%; }
-  #erros { color: #b3261e; font-size: .92rem; margin: 0 0 12px; min-height: 1.2em; }
+  .conversa { background: #efe7dc; border-radius: 34px; padding: 0 0 22px; max-width: 460px; width: 100%; justify-self: center; overflow: hidden; box-shadow: 0 30px 60px rgba(8,17,58,.16); font-size: .98rem; }
+  .conversa .topo-conversa { display: flex; align-items: center; gap: 12px; padding: 16px 20px; background: var(--marinho); color: var(--branco); }
+  .conversa .topo-conversa img { width: 92px; height: auto; }
+  .conversa .topo-conversa small { display: block; color: #aab3d8; font-size: .8rem; }
+  .conversa .mensagens { display: flex; flex-direction: column; gap: 10px; padding: 22px 18px 0; min-height: 470px; }
+  .balao { max-width: 82%; padding: 10px 14px 8px; border-radius: 16px; background: var(--branco); line-height: 1.4; box-shadow: 0 1px 1px rgba(0,0,0,.06); }
+  .balao .hora { display: block; text-align: right; font-size: .72rem; color: #7d7b75; margin-top: 4px; }
+  .balao.cliente { align-self: flex-end; background: #d8f2c8; border-bottom-right-radius: 4px; }
+  .balao.farmacia { align-self: flex-start; border-bottom-left-radius: 4px; }
+  .receita { background: var(--branco); border-radius: 10px; padding: 14px 16px; margin-bottom: 8px; font-family: var(--serifa); font-style: normal; color: #2a3270; }
+  .receita b { display: block; font-family: var(--texto); font-size: .72rem; font-weight: 600; color: #8a8a8a; margin-bottom: 8px; }
+  .receita span { display: block; font-size: 1.02rem; line-height: 1.35; transform: rotate(-1.2deg); }
+  .digitando { align-self: flex-start; background: var(--branco); border-radius: 16px; padding: 12px 16px; display: flex; gap: 5px; }
+  .digitando i { width: 7px; height: 7px; border-radius: 50%; background: #9b988f; animation: pontinho 1.1s infinite ease-in-out; }
+  .digitando i:nth-child(2) { animation-delay: .15s; }
+  .digitando i:nth-child(3) { animation-delay: .3s; }
+  @keyframes pontinho { 0%, 60%, 100% { transform: translateY(0); opacity: .5; } 30% { transform: translateY(-5px); opacity: 1; } }
+  .js .conversa .balao { opacity: 0; transform: translateY(14px) scale(.97); transition: opacity .45s var(--curva), transform .5s var(--curva); }
+  .js .conversa .balao.chegou { opacity: 1; transform: none; }
+  .conversa-legenda { text-align: center; color: var(--tinta-2); font-size: var(--nota); margin-top: 18px; }
+  .lado-conversa { display: grid; justify-items: center; }
 
-  .local .container { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: stretch; }
-  .dados-local dl { margin: 24px 0 28px; }
-  .dados-local dt { font-weight: 700; color: var(--azul); font-size: .9rem; }
-  .dados-local dd { margin: 0 0 16px; }
-  .mapa { border-radius: 28px; overflow: hidden; min-height: 380px; background: var(--ceu); }
-  .mapa iframe { width: 100%; height: 100%; min-height: 380px; border: 0; display: block; }
+  .rotulo { background: var(--marinho); color: #e7eaf6; }
+  .rotulo .moldura { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 6vw, 110px); align-items: center; }
+  .rotulo h2 { color: var(--branco); }
+  .rotulo .apoio { margin-top: 28px; max-width: 30em; color: #c9cfe6; }
+  .montar { margin-top: 44px; display: grid; gap: 18px; max-width: 460px; }
+  .montar label { display: grid; gap: 8px; font-weight: 600; color: var(--branco); font-size: 1rem; }
+  .montar input, .montar select { width: 100%; min-width: 0; min-height: 58px; padding: 0 20px; border-radius: 999px; border: 0; background: #18224f; color: var(--branco); font-size: 1.0625rem; }
+  .montar input::placeholder { color: #8f98c2; }
+  .montar select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 22px center; padding-right: 50px; }
+  .montar input:hover, .montar select:hover { background-color: #1e2a5e; }
+  .montar .botao { margin-top: 8px; justify-self: start; }
+  .bancada { position: relative; min-height: 640px; }
+  .bancada .foto { position: absolute; right: 0; top: 0; width: 78%; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 26px; background: #18224f; }
+  .bancada .foto img { width: 100%; height: 100%; object-fit: cover; transition: opacity .5s var(--curva), transform .8s var(--curva); }
+  .bancada .foto img.trocando { opacity: 0; transform: scale(1.04); }
+  .etiqueta { position: absolute; left: 0; bottom: 0; width: min(400px, 74%); background: var(--branco); color: var(--marinho); border-radius: 14px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.35); transform: rotate(-3deg); }
+  .etiqueta .corpo-etiqueta { padding: 22px 24px 18px; }
+  .etiqueta img { width: 118px; height: auto; margin-bottom: 16px; }
+  .etiqueta small { display: block; font-size: .74rem; color: #6a6f86; font-weight: 600; }
+  .etiqueta .paciente { font-family: var(--serifa); font-size: 1.75rem; line-height: 1.1; letter-spacing: -0.02em; margin: 2px 0 14px; min-height: 1.1em; word-break: break-word; }
+  .etiqueta .formula { font-weight: 700; font-size: 1.05rem; line-height: 1.25; }
+  .etiqueta .detalhes { font-size: .86rem; color: #3d4462; margin-top: 4px; }
+  .etiqueta .datas { display: flex; gap: 18px; margin-top: 14px; font-size: .8rem; color: #3d4462; }
+  .etiqueta .responsavel { font-size: .74rem; color: #6a6f86; margin-top: 10px; }
+  .etiqueta .faixa { background: var(--royal); color: var(--branco); font-size: .72rem; padding: 8px 24px; }
+  .etiqueta.imprimindo .corpo-etiqueta { animation: imprimir .6s var(--curva); }
+  @keyframes imprimir { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 
-  footer { background: var(--azul-escuro); color: #c9d4f5; padding: 52px 0 36px; font-size: .92rem; }
-  footer .container { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
-  footer strong { color: #fff; font-family: var(--titulo); font-size: 1.3rem; display: block; margin-bottom: 8px; }
-  footer a { color: #fff; }
-  footer h3 { color: #fff; font-size: 1rem; margin-bottom: 10px; }
-  footer .preencher { color: #fff; }
-  .rodape-final { grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,.12); padding-top: 22px; margin-top: 8px; font-size: .84rem; color: #8f9cc4; }
+  .loja-chamada .topo-secao { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: end; }
+  .loja-chamada .apoio { margin-top: 24px; max-width: 32em; }
+  .vitrine { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(250px, 22%); gap: clamp(16px, 1.6vw, 24px); overflow-x: auto; scroll-snap-type: x mandatory; padding: 56px var(--margem) 18px; margin: 0 calc(var(--margem) * -1); scrollbar-width: thin; scroll-padding: 0 var(--margem); }
+  .vitrine a { scroll-snap-align: start; text-decoration: none; display: grid; gap: 14px; }
+  .vitrine .quadro { aspect-ratio: 3 / 4; overflow: hidden; border-radius: 22px; background: var(--papel-2); }
+  .vitrine img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--curva); }
+  .vitrine a:hover img, .vitrine a:focus-visible img { transform: scale(1.05); }
+  .vitrine h3 { font-size: 1.3rem; }
+  .vitrine .valor { color: var(--tinta-2); font-size: var(--nota); }
+  .vitrine .valor strong { color: var(--tinta); font-weight: 600; }
 
-  .flutuante { position: fixed; right: 20px; bottom: 20px; z-index: 15; box-shadow: 0 12px 28px rgba(0,0,0,.22); padding: 14px 20px; }
-  .flutuante svg { width: 20px; height: 20px; }
+  .laboratorio { background: var(--papel-2); }
+  .laboratorio .moldura { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 110px); }
+  .categorias { list-style: none; margin: 56px 0 0; padding: 0; }
+  .categorias li { padding: 22px 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: baseline; cursor: default; transition: transform .35s var(--curva); }
+  .categorias li + li { border-top: 0; }
+  .categorias h3 { font-size: clamp(1.5rem, 2.6vw, 2.5rem); transition: color .3s var(--curva); }
+  .categorias p { color: var(--tinta-2); font-size: 1rem; }
+  .categorias li:hover h3, .categorias li.ativa h3 { color: var(--royal); }
+  .categorias li:hover, .categorias li.ativa { transform: translateX(10px); }
+  .laboratorio .colado { position: sticky; top: 110px; align-self: start; }
+  .laboratorio figure { margin: 0; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 26px; background: var(--papel-3); }
+  .laboratorio figure img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 75%; transition: opacity .45s var(--curva); }
+  .laboratorio figcaption { margin-top: 14px; font-size: var(--nota); color: var(--tinta-2); }
 
-  #carregando { position: fixed; inset: 0; z-index: 50; background: var(--colmeia-azul), #fff; display: grid; place-items: center; transition: opacity .4s ease; }
-  #carregando.saindo { opacity: 0; pointer-events: none; }
-  .pilula { width: min(220px, 60vw); height: auto; overflow: visible; }
-  .pilula-contorno { fill: none; stroke: var(--azul); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; animation: tracar 2.2s ease-in-out infinite; }
-  .pilula-miolo { opacity: 0; animation: encher 2.2s ease-in-out infinite; }
+  .diferenca .moldura > p { margin-top: 24px; max-width: 34em; }
+  .tabela { margin-top: 64px; width: 100%; border-collapse: collapse; font-size: 1.0625rem; }
+  .tabela th, .tabela td { text-align: left; padding: 24px 20px; vertical-align: top; }
+  .tabela thead th { font-family: var(--serifa); font-weight: 480; font-size: var(--t3); letter-spacing: -0.015em; padding-bottom: 28px; }
+  .tabela thead th:last-child { color: var(--royal); }
+  .tabela tbody th { font-weight: 600; width: 18%; }
+  .tabela tbody tr:nth-child(odd) { background: var(--papel-2); }
+  .tabela tbody tr td:last-child { font-weight: 600; }
+  .tabela tbody tr > :first-child { border-radius: 18px 0 0 18px; }
+  .tabela tbody tr > :last-child { border-radius: 0 18px 18px 0; }
 
-  [data-colmeia] { position: relative; isolation: isolate; }
-  .colmeia-canvas { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-  .hero.colmeia-viva { background: linear-gradient(180deg, var(--ceu) 0%, #fff 100%); }
+  .farmacia { background: var(--tampa); }
+  .farmacia .moldura { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 110px); align-items: center; }
+  .farmacia figure { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 999px 999px 26px 26px; }
+  .farmacia figure img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; }
+  .farmacia .apoio { margin-top: 24px; max-width: 32em; }
+  .numeros { display: grid; grid-template-columns: auto 1fr; gap: 0 32px; align-items: end; margin-top: 56px; }
+  .numeros .grande { font-family: var(--serifa); font-weight: 420; font-variation-settings: "opsz" 144; font-size: clamp(6rem, 13vw, 12rem); line-height: .8; letter-spacing: -0.05em; color: var(--royal); }
+  .numeros p { max-width: 16em; padding-bottom: 8px; }
+  .responsavel-tecnico { margin-top: 56px; display: grid; gap: 4px; }
+  .responsavel-tecnico strong { font-family: var(--serifa); font-weight: 480; font-size: var(--t3); letter-spacing: -0.015em; }
+  .responsavel-tecnico span { color: var(--tinta-2); }
 
-  .topo { transition: box-shadow .3s ease; }
-  .topo.rolado { box-shadow: 0 10px 30px rgba(12,28,79,.08); }
+  .duvidas .moldura { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 110px); }
+  .duvidas .lado h2 { position: sticky; top: 120px; }
+  .duvidas .lado p { margin-top: 24px; max-width: 24em; position: sticky; top: 300px; }
+  .perguntas { display: grid; gap: 12px; }
+  .perguntas details { background: var(--papel-2); border-radius: 22px; transition: background-color .3s var(--curva); }
+  .perguntas details[open] { background: var(--branco); }
+  .perguntas summary { list-style: none; cursor: pointer; padding: 26px 30px; display: flex; justify-content: space-between; gap: 20px; align-items: center; font-family: var(--serifa); font-weight: 480; font-size: clamp(1.25rem, 1.7vw, 1.625rem); letter-spacing: -0.015em; line-height: 1.2; }
+  .perguntas summary::-webkit-details-marker { display: none; }
+  .perguntas summary::after { content: ""; flex: none; width: 34px; height: 34px; border-radius: 999px; background: var(--royal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M7 1v12M1 7h12' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center no-repeat; transition: transform .35s var(--curva); }
+  .perguntas details[open] summary::after { transform: rotate(45deg); }
+  .perguntas details p { padding: 0 30px 28px; max-width: 40em; }
 
-  .botao:not(.flutuante) { position: relative; }
-  .botao { overflow: hidden; }
-  .botao::after { content: ""; position: absolute; top: 0; left: -70%; width: 45%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent); transform: skewX(-20deg); transition: left .7s ease; pointer-events: none; }
-  .botao:hover::after { left: 140%; }
+  .contato { background: var(--papel-2); }
+  .contato .moldura { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 110px); align-items: stretch; }
+  .contato dl { margin: 48px 0 0; display: grid; gap: 28px; }
+  .contato dt { font-weight: 600; font-size: 1rem; margin-bottom: 4px; }
+  .contato dd { margin: 0; font-size: 1.125rem; }
+  .contato dd a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .contato dd a:hover { color: var(--royal); }
+  .contato .acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 44px; }
+  .mapa { min-height: 520px; border-radius: 26px; overflow: hidden; background: var(--papel-3); }
+  .mapa iframe { width: 100%; height: 100%; min-height: 520px; border: 0; display: block; filter: saturate(.85); }
 
-  .destaque { background: linear-gradient(transparent 62%, rgba(157,183,255,.55) 62%) no-repeat 0 0 / 0% 100%; transition: background-size 1s cubic-bezier(.2,.8,.2,1) .9s; }
-  .pronto .destaque, html:not(.js) .destaque { background-size: 100% 100%; }
+  .final { background: var(--royal); color: var(--branco); text-align: left; }
+  .final .moldura { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: end; }
+  .final h2 { max-width: 12em; }
+  .final p { margin-top: 24px; color: #dfe4fb; max-width: 28em; }
 
-  .js .hero h1, .js .hero .intro, .js .hero .acoes { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
-  .js .moldura { opacity: 0; transform: translateY(30px) scale(.96); transition: opacity 1s ease .25s, transform 1s cubic-bezier(.2,.8,.2,1) .25s; }
-  .pronto .hero h1, .pronto .hero .intro, .pronto .hero .acoes, .pronto .moldura { opacity: 1; transform: none; }
-  .pronto .hero .intro { transition-delay: .15s; }
-  .pronto .hero .acoes { transition-delay: .3s; }
-
-  .moldura .foto { animation: flutuar 7s ease-in-out infinite; }
-  .moldura::before { animation: balancar 9s ease-in-out infinite; }
-  .capsula-voa { position: absolute; z-index: 3; width: 58px; height: 24px; border-radius: 99px; background: linear-gradient(90deg, var(--azul) 50%, var(--azul-escuro) 50%); box-shadow: 0 12px 24px rgba(8,17,58,.25), inset 0 3px 0 rgba(255,255,255,.35); animation: voar 6s ease-in-out infinite; pointer-events: none; }
-  .capsula-voa::after { content: ""; position: absolute; top: 5px; left: 9px; width: 16px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.55); }
-  .capsula-voa.c1 { top: 6%; right: -6%; --giro: -28deg; }
-  .capsula-voa.c2 { bottom: 26%; right: -14%; width: 44px; height: 18px; --giro: 34deg; animation-delay: -2s; animation-duration: 7.5s; }
-  .capsula-voa.c3 { top: 34%; left: -16%; width: 38px; height: 16px; --giro: 70deg; animation-delay: -4s; animation-duration: 8s; opacity: .9; }
-
-  .marco { display: flex; align-items: center; gap: 18px; margin: 26px 0 18px; padding: 18px 22px; border: 1px solid var(--linha); border-radius: 20px; background: linear-gradient(135deg, #fff, var(--ceu)); max-width: 460px; }
-  .numero-anos { font-family: var(--titulo); font-weight: 800; font-size: 3.4rem; line-height: 1; color: var(--azul); min-width: 1.6em; font-variant-numeric: tabular-nums; }
-  .marco-titulo { display: block; font-weight: 700; font-size: 1.05rem; }
-  .marco-sub { display: block; color: var(--cinza); font-size: .9rem; }
-
-  .js .revelar { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
-  .js .revelar.visivel { opacity: 1; transform: none; }
-
-  .passos::after { content: ""; position: absolute; top: 27px; left: 28px; right: calc(25% - 46px); height: 2px; background: var(--azul); transform: scaleX(0); transform-origin: left; transition: transform 1.4s cubic-bezier(.2,.8,.2,1) .2s; }
-  .passos.visivel::after, html:not(.js) .passos::after { transform: scaleX(1); }
-  .passos li { z-index: 1; }
-  .js .passos li::before { transform: scale(.3); opacity: 0; transition: transform .5s cubic-bezier(.3,1.6,.5,1), opacity .3s ease; }
-  .js .passos.visivel li::before { transform: none; opacity: 1; }
-  .passos li:nth-child(1)::before { transition-delay: .2s; }
-  .passos li:nth-child(2)::before { transition-delay: .55s; }
-  .passos li:nth-child(3)::before { transition-delay: .9s; }
-  .passos li:nth-child(4)::before { transition-delay: 1.25s; }
-
-  .servico .icone { transition: background .3s ease, transform .3s ease, box-shadow .3s ease; }
-  .servico .icone span { transition: transform .5s cubic-bezier(.2,.8,.2,1), background .3s ease; }
-  .servico:hover .icone { background: var(--azul); transform: translateY(-3px); box-shadow: 0 10px 22px rgba(29,59,198,.25); }
-  .servico:hover .icone span { background: linear-gradient(90deg, #fff 50%, var(--capsula) 50%); transform: rotate(160deg); }
-
-  .painel-frasco { perspective: 900px; }
-  .painel-frasco img { transition: transform .25s ease; will-change: transform; }
-
-  .cartao-farmaceutico { transition: transform .35s ease, box-shadow .35s ease; }
-  .cartao-farmaceutico:hover { transform: translateY(-4px); box-shadow: 0 24px 48px rgba(8,17,58,.25); }
-
-  .flutuante { animation: pulso 2.6s ease-out infinite; }
-
-  @keyframes tracar { 0% { stroke-dashoffset: 100; opacity: 1; } 45%, 85% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
-  @keyframes encher { 0%, 42% { opacity: 0; } 58%, 85% { opacity: 1; } 100% { opacity: 0; } }
-  @keyframes piscar { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
-  @keyframes flutuar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
-  @keyframes balancar { 0%, 100% { transform: rotate(-24deg); } 50% { transform: rotate(-18deg) translateY(8px); } }
-  @keyframes voar { 0%, 100% { transform: translate(0, 0) rotate(var(--giro)); } 50% { transform: translate(-8px, -18px) rotate(calc(var(--giro) + 18deg)); } }
-  @keyframes pulso { 0% { box-shadow: 0 12px 28px rgba(0,0,0,.22), 0 0 0 0 rgba(26,158,82,.45); } 70% { box-shadow: 0 12px 28px rgba(0,0,0,.22), 0 0 0 16px rgba(26,158,82,0); } 100% { box-shadow: 0 12px 28px rgba(0,0,0,.22), 0 0 0 0 rgba(26,158,82,0); } }
-
+  @media (max-width: 1100px) {
+    .vitrine { grid-auto-columns: minmax(240px, 32%); }
+  }
+  @media (max-width: 900px) {
+    .heroi .moldura { grid-template-columns: 1fr; min-height: 0; gap: 40px; }
+    .heroi figure { height: 62vh; border-radius: 0 0 220px 220px; order: -1; }
+    .heroi figcaption { padding: 90px 48px 46px; font-size: .85rem; }
+    .heroi .fatos { grid-template-columns: 1fr 1fr; gap: 18px 28px; }
+    .pedir .moldura, .rotulo .moldura, .laboratorio .moldura, .farmacia .moldura, .duvidas .moldura, .contato .moldura, .final .moldura { grid-template-columns: minmax(0, 1fr); }
+    .bancada { min-height: 0; aspect-ratio: auto; display: grid; }
+    .bancada .foto { position: relative; width: 88%; justify-self: end; }
+    .etiqueta { position: relative; margin-top: -42%; width: 82%; }
+    .laboratorio .colado { display: none; }
+    .categorias li { grid-template-columns: 1fr; gap: 6px; }
+    .vitrine { grid-auto-columns: 72%; }
+    .loja-chamada .topo-secao { grid-template-columns: 1fr; }
+    .tabela thead { display: none; }
+    .tabela, .tabela tbody, .tabela tr, .tabela th, .tabela td { display: block; width: auto; }
+    .tabela tbody tr { padding: 20px 22px; border-radius: 18px; margin-bottom: 12px; background: var(--papel-2); }
+    .tabela tbody tr:nth-child(odd) { background: var(--papel-2); }
+    .tabela tbody tr > * { border-radius: 0 !important; padding: 4px 0; }
+    .tabela td::before { content: attr(data-coluna); display: block; font-size: .85rem; color: var(--tinta-2); font-weight: 600; margin-top: 8px; }
+    .duvidas .lado h2, .duvidas .lado p { position: static; }
+    .mapa, .mapa iframe { min-height: 380px; }
+    .farmacia figure { max-width: 420px; }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .js .hero h1, .js .hero .intro, .js .hero .acoes, .js .moldura, .js .revelar, .js .passos li::before { opacity: 1; transform: none; transition: none; }
-    .moldura .foto, .moldura::before, .capsula-voa, .flutuante { animation: none; }
-    .passos::after { transform: scaleX(1); transition: none; }
-    .destaque { background-size: 100% 100%; transition: none; }
-    .botao::after { display: none; }
-    html { scroll-behavior: auto; }
-    .pilula-contorno { animation: none; stroke-dashoffset: 0; }
-    .pilula-miolo { opacity: 1; animation: piscar 1.6s ease-in-out infinite; }
-    .botao:hover { transform: none; }
-  }
-
-  @media (max-width: 920px) {
-    section { padding: 64px 0; }
-    .abrir-menu { display: block; }
-    .menu { display: none; position: absolute; top: 72px; left: 0; right: 0; background: #fff; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 20px 20px; border-bottom: 1px solid var(--linha); }
-    .menu.aberto { display: flex; }
-    .menu a { padding: 12px 0; }
-    .menu .botao { margin-top: 8px; padding: 14px; }
-    .hero .container, .sobre .container, .qualidade .container, .orcamento .container, .local .container { grid-template-columns: 1fr; gap: 40px; }
-    .painel-frasco { padding: 12px; border-radius: 24px; }
-    .painel-frasco img { max-height: 460px; border-radius: 16px; }
-    .logo img { height: 38px; }
-    .moldura { width: min(300px, 80%); }
-    .selo { left: -20px; }
-    .faixa .container { grid-template-columns: 1fr; gap: 16px; }
-    .lista-servicos { grid-template-columns: 1fr; }
-    .passos { grid-template-columns: 1fr 1fr; gap: 32px 24px; }
-    .passos::before, .passos::after { display: none; }
-    footer .container { grid-template-columns: 1fr; gap: 28px; }
-    .flutuante span { display: none; }
-    .flutuante { padding: 16px; }
-    .capsula-voa.c3 { left: -8%; }
-    .capsula-voa.c2 { right: -8%; }
-    .numero-anos { font-size: 2.8rem; }
-  }
-  @media (max-width: 520px) {
-    .passos { grid-template-columns: 1fr; }
-    .formulario { padding: 24px; }
-    .acoes .botao { width: 100%; }
-    .destaques { grid-template-columns: 1fr; }
+    .heroi figure img { transform: none; }
+    .js .conversa .balao { opacity: 1; transform: none; }
   }
 </style>
-<script>document.documentElement.classList.add("js");</script>
-<noscript><style>#carregando { display: none; }</style></noscript>
 </head>
 <body>
 
-<div id="carregando" role="status" aria-label="Carregando">
-  <svg class="pilula" viewBox="0 0 220 84" aria-hidden="true">
-    <defs>
-      <linearGradient id="duas-cores" x1="0" x2="1" y1="0" y2="0">
-        <stop offset="50%" stop-color="#1d3bc6"/>
-        <stop offset="50%" stop-color="#08113a"/>
-      </linearGradient>
-    </defs>
-    <rect class="pilula-miolo" x="10" y="10" width="200" height="64" rx="32" fill="url(#duas-cores)"/>
-    <path class="pilula-contorno" pathLength="100" d="M10 42 A32 32 0 0 1 42 10 L178 10 A32 32 0 0 1 210 42"/>
-    <path class="pilula-contorno" pathLength="100" d="M10 42 A32 32 0 0 0 42 74 L178 74 A32 32 0 0 0 210 42"/>
-  </svg>
+<div class="abertura" aria-hidden="true">
+  <div class="metade esquerda"><div class="palco"><img src="img/logo.png" alt=""></div></div>
+  <div class="metade direita"><div class="palco"><img src="img/logo.png" alt=""></div></div>
+  <div class="carregando"><span></span></div>
 </div>
 
-<header class="topo">
-  <div class="container">
-    <a class="logo" href="#inicio">
-      <img src="img/logo.png" alt="Biofarma Farmácia de Manipulação">
-    </a>
-    <button class="abrir-menu" id="abrir-menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
-    <nav class="menu" id="menu">
-      <a href="#sobre">A farmácia</a>
-      <a href="loja.html">Ver medicamentos</a>
+<header class="barra">
+  <div class="moldura">
+    <a class="marca" href="index.html" aria-label="Biofarma Farmácia de Manipulação, início"><img src="img/logo.png" alt="Biofarma Farmácia de Manipulação" width="134" height="44"></a>
+    <button class="abrir-menu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    <nav id="menu" aria-label="Principal">
+      <a href="#como-pedir">Como pedir</a>
+      <a href="loja.html">Produtos</a>
+      <a href="#farmacia">A farmácia</a>
+      <a href="#contato">Onde estamos</a>
+      <a class="botao botao-principal" href="#" data-whatsapp="Olá! Quero fazer um orçamento. Vou enviar a foto da receita.">Enviar receita</a>
     </nav>
   </div>
 </header>
 
-<main id="inicio">
-
-  <section class="hero" data-colmeia>
-    <div class="container">
-      <div>
-        <h1>Sua fórmula, do jeito que a <span class="destaque">receita</span> pede.</h1>
-        <p class="intro">Farmácia de manipulação no Centro de Caratinga. Medicamentos, dermatológicos e suplementos preparados no nosso laboratório, com dose e forma ajustadas pra você.</p>
+<main>
+  <section class="heroi" data-heroi>
+    <div class="moldura">
+      <div class="texto">
+        <h1>Sua receita, feita sob medida.</h1>
+        <p class="apoio">Farmácia de manipulação no Centro de Caratinga desde 2010. Mande a foto da receita pelo WhatsApp e receba o orçamento sem sair de casa.</p>
         <div class="acoes">
-          <a class="botao botao-claro" href="loja.html">Ver produtos</a>
+          <a class="botao botao-principal" href="#" data-whatsapp="Olá! Quero fazer um orçamento. Vou enviar a foto da receita.">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg>
+            Enviar minha receita
+          </a>
+          <a class="botao botao-quieto" href="loja.html">Ver vitaminas e suplementos <span class="seta" aria-hidden="true">→</span></a>
+        </div>
+        <div class="fatos">
+          <div><strong class="status" data-status>Seg a sex, 8h às 18h</strong>Seg a sex 8h–18h · Sáb 8h–12h</div>
+          <div><strong>Rua Raul Soares, 15</strong>Centro, Caratinga</div>
+          <div><strong>(33) 3321-0000</strong>(33) 3321-1221</div>
         </div>
       </div>
-      <div class="moldura">
-        <div class="foto" data-legenda="Foto da fachada (img/fachada.jpg)">
-          <img src="img/fachada.jpg" alt="Fachada da Biofarma na Rua Raul Soares, Centro de Caratinga" onerror="this.remove()">
+      <figure>
+        <img src="img/fachada.jpg" alt="Interior da Biofarma, com balcão de atendimento e prateleiras iluminadas" width="740" height="1600" fetchpriority="high">
+        <figcaption>Nossa farmácia na Rua Raul Soares, 15</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="secao pedir" id="como-pedir">
+    <div class="moldura">
+      <div data-revelar>
+        <h2>Peça pelo WhatsApp, sem sair de casa.</h2>
+        <p class="apoio">Você manda a foto da receita, recebe o valor e o prazo, e só vem à farmácia quando a fórmula estiver pronta.</p>
+        <ol class="passos">
+          <li>
+            <span class="ponto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg></span>
+            <div><h3>Mande a foto da receita</h3><p>Pode ser do médico, do dentista ou do nutricionista.</p></div>
+          </li>
+          <li>
+            <span class="ponto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 11.5h6"/></svg></span>
+            <div><h3>Receba o orçamento</h3><p>Respondemos com o valor e o prazo antes de qualquer coisa.</p></div>
+          </li>
+          <li>
+            <span class="ponto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+            <div><h3>Retire na farmácia</h3><p>Avisamos pelo WhatsApp quando a sua fórmula estiver pronta.</p></div>
+          </li>
+        </ol>
+      </div>
+      <div class="lado-conversa">
+        <div class="conversa" data-ui aria-label="Exemplo de conversa de pedido pelo WhatsApp">
+          <div class="topo-conversa">
+            <img src="img/logo.png" alt="">
+            <div>Biofarma<small>WhatsApp · (33) 98424-6633</small></div>
+          </div>
+          <div class="mensagens" id="mensagens">
+            <div class="balao cliente">
+              <div class="receita"><b>Receituário</b><span>Vitamina D3 2.000 UI<br>60 cápsulas · 1 ao dia</span></div>
+              Boa tarde! Quanto fica essa fórmula?<span class="hora">14:02</span>
+            </div>
+            <div class="balao farmacia">Boa tarde! Recebemos sua receita. Vitamina D3 2.000 UI, 60 cápsulas: <strong data-preco-exemplo>R$ 53,00</strong>.<span class="hora">14:04</span></div>
+            <div class="balao cliente">Pode manipular, por favor!<span class="hora">14:05</span></div>
+            <div class="balao farmacia">Combinado. Avisamos por aqui quando estiver pronta pra retirar na Rua Raul Soares, 15.<span class="hora">14:05</span></div>
+          </div>
         </div>
-        <div class="selo"><strong>Desde 2010</strong>Rua Raul Soares, 15 · Centro</div>
-        <span class="capsula-voa c1" aria-hidden="true"></span>
-        <span class="capsula-voa c2" aria-hidden="true"></span>
-        <span class="capsula-voa c3" aria-hidden="true"></span>
+        <p class="conversa-legenda">Exemplo de pedido pelo WhatsApp.</p>
       </div>
     </div>
   </section>
 
-  <div class="faixa">
-    <div class="container">
-      <div><small>Endereço</small><p>Rua Raul Soares, 15 - Centro, Caratinga - MG</p></div>
-      <div><small>Horário</small><p>Seg a Sex das 8h às 18h, Sáb das 8h às 12h</p></div>
-      <div><small>Telefones</small><p><a href="tel:+553333210000">(33) 3321-0000</a> / <a href="tel:+553333211221">(33) 3321-1221</a></p></div>
-    </div>
-  </div>
-
-  <section class="sobre" id="sobre">
-    <div class="container">
-      <div>
-        <h2>Uma farmácia do Centro, com laboratório próprio</h2>
-        <p class="intro">Na Biofarma, cada fórmula é preparada aqui mesmo, a partir da sua receita. Assim dá pra ajustar dose, forma e quantidade ao que o seu médico, dentista ou nutricionista indicou, e tirar dúvidas direto com o farmacêutico.</p>
-        <div class="marco">
-          <strong class="numero-anos" id="numero-anos">0</strong>
-          <div><span class="marco-titulo">anos manipulando fórmulas</span><span class="marco-sub">Desde 2 de agosto de 2010, preparando fórmulas sob medida para Caratinga e região.</span></div>
+  <section class="secao rotulo" id="rotulo">
+    <div class="moldura">
+      <div data-revelar>
+        <h2>Cada frasco sai com o seu nome.</h2>
+        <p class="apoio">Cada ativo é pesado em balança computadorizada, com registro, pra dose sair igual à da receita. O rótulo traz o seu nome, a composição, o modo de usar e as datas.</p>
+        <form class="montar" id="montar" action="#">
+          <label>Seu nome
+            <input type="text" id="nome-rotulo" name="nome" maxlength="32" autocomplete="given-name" placeholder="Escreva seu nome">
+          </label>
+          <label>Fórmula
+            <select id="formula-rotulo" name="formula"></select>
+          </label>
+          <a class="botao botao-claro" id="pedir-rotulo" href="#" data-whatsapp="Olá! Quero um orçamento.">Pedir essa fórmula <span class="seta" aria-hidden="true">→</span></a>
+        </form>
+      </div>
+      <div class="bancada" aria-live="polite">
+        <div class="foto"><img id="foto-rotulo" src="img/vitaminad3.jpg" alt="Pote de Vitamina D3 2.000 UI da Biofarma" width="896" height="1200" loading="lazy"></div>
+        <div class="etiqueta" id="etiqueta">
+          <div class="corpo-etiqueta">
+            <img src="img/logo.png" alt="">
+            <small>Paciente</small>
+            <div class="paciente" id="etiqueta-nome">Maria Aparecida</div>
+            <div class="formula" id="etiqueta-formula">Vitamina D3 2.000 UI</div>
+            <div class="detalhes" id="etiqueta-detalhes">60 cápsulas · Uso oral</div>
+            <div class="datas"><span>Fabricação <span id="etiqueta-data">hoje</span></span></div>
+            <div class="responsavel">Farm. resp. Ilber Valadares da Silva Araujo · CRF-MG 40262</div>
+          </div>
+          <div class="faixa">R. Raul Soares, 15 · Centro · Caratinga - MG · (33) 3321-0000</div>
         </div>
       </div>
-      <aside class="cartao-farmaceutico">
-        <small>Farmacêutico responsável</small>
-        <h3>Ilber Valadares da Silva Araujo</h3>
-        <p>Acompanha a manipulação das fórmulas e orienta sobre o uso de cada uma.</p>
-        <p class=>CRF-MG 40262 </p>
-      </aside>
     </div>
   </section>
 
-  <section class="qualidade" id="qualidade">
-    <div class="container">
-      <div class="painel-frasco">
-        <img src="img/frasco.jpg" alt="Frasco de fórmula manipulada da Biofarma com rótulo personalizado" loading="lazy">
+  <section class="secao loja-chamada" id="produtos">
+    <div class="moldura">
+      <div class="topo-secao" data-revelar>
+        <div>
+          <h2>Com preço, pronto pra pedir.</h2>
+          <p class="apoio">Vitaminas e suplementos manipulados aqui. Levando 3 produtos ou mais, o pedido sai com 5% de desconto.</p>
+        </div>
+        <a class="botao botao-principal" href="loja.html">Ver todos os produtos <span class="seta" aria-hidden="true">→</span></a>
       </div>
-      <div>
-        <h2>Qualidade que vai em cada frasco</h2>
-        <p class="intro">Do pedido à entrega, cada etapa da sua fórmula é controlada e registrada.</p>
-        <ul class="destaques">
-          <li><strong>Pesagem computadorizada</strong>Cada ativo é pesado com registro no sistema, pra dose sair exatamente como na receita.</li>
-          <li><strong>Garantia de qualidade</strong>Processo controlado do início ao fim da manipulação.</li>
-          <li><strong>Rótulo com seu nome</strong>Composição, modo de usar, fabricação e validade impressos no frasco.</li>
-          <li><strong>Atendimento farmacêutico</strong>Orientação sobre como e quando tomar sua fórmula.</li>
+      <div class="vitrine" id="vitrine" aria-label="Produtos da loja"></div>
+    </div>
+  </section>
+
+  <section class="secao laboratorio" id="manipulamos">
+    <div class="moldura">
+      <div data-revelar>
+        <h2>O que sai do nosso laboratório.</h2>
+        <ul class="categorias" id="categorias">
+          <li data-foto="img/frasco.jpg" data-legenda="Fórmulas em cápsulas, preparadas a partir da receita"><h3>Medicamentos sob receita</h3><p>Cápsulas, soluções e cremes na dose exata que o profissional indicou.</p></li>
+          <li data-foto="img/creme.jpg" data-legenda="Creme para manchas nas mãos, 50 g"><h3>Dermatológicos</h3><p>Cremes, géis, loções e séruns prescritos por dermatologistas.</p></li>
+          <li data-foto="img/vitaminad3.jpg" data-legenda="Vitamina D3 2.000 UI, 60 cápsulas"><h3>Vitaminas e suplementos</h3><p>Vários ativos combinados numa mesma cápsula, quando indicado.</p></li>
+          <li data-foto="img/reducose.jpg" data-legenda="Reducose®, extrato de folha de amoreira"><h3>Fitoterápicos</h3><p>Extratos vegetais padronizados, com o mesmo controle das outras fórmulas.</p></li>
+          <li data-foto="img/peg400.jpg" data-legenda="PEG 4000 em envelopes, uso adulto e pediátrico"><h3>Pediátricos</h3><p>Doses para crianças e formas mais fáceis de tomar, como xaropes e sachês.</p></li>
+          <li data-foto="img/hidroxitirosol.jpg" data-legenda="Fórmula oral para o cuidado da pele"><h3>Cosméticos personalizados</h3><p>Shampoos, hidratantes e protetores com ativos escolhidos pra você.</p></li>
         </ul>
       </div>
-    </div>
-  </section>
-
-  <section class="servicos" id="servicos">
-    <div class="container">
-      <h2>O que manipulamos</h2>
-      <p class="intro">Cada preparação segue a orientação do profissional de saúde que acompanha você.</p>
-      <div class="lista-servicos">
-        <article class="servico"><div class="icone"><span></span></div><div><h3>Medicamentos sob prescrição</h3><p>Cápsulas, soluções e cremes na dose exata da sua receita.</p></div></article>
-        <article class="servico"><div class="icone"><span></span></div><div><h3>Dermatológicos</h3><p>Cremes, géis, loções e séruns prescritos por dermatologistas.</p></div></article>
-        <article class="servico"><div class="icone"><span></span></div><div><h3>Vitaminas e suplementos</h3><p>Vários ativos combinados numa mesma cápsula, conforme a orientação recebida.</p></div></article>
-        <article class="servico"><div class="icone"><span></span></div><div><h3>Fitoterápicos</h3><p>Extratos vegetais padronizados, preparados com o mesmo controle das demais fórmulas.</p></div></article>
-        <article class="servico"><div class="icone"><span></span></div><div><h3>Pediátricos</h3><p>Doses para crianças e formas mais fáceis de tomar, como xaropes e suspensões.</p></div></article>
-        <article class="servico"><div class="icone"><span></span></div><div><h3>Cosméticos personalizados</h3><p>Shampoos, hidratantes e protetores com ativos escolhidos pra sua pele e seu cabelo.</p></div></article>
+      <div class="colado">
+        <figure><img id="foto-categoria" src="img/frasco.jpg" alt="" width="670" height="1200" loading="lazy"></figure>
+        <p class="laboratorio-legenda" id="legenda-categoria" style="margin-top:14px;font-size:var(--nota);color:var(--tinta-2)">Fórmulas em cápsulas, preparadas a partir da receita</p>
       </div>
     </div>
   </section>
 
-  <section id="como-funciona">
-    <div class="container">
-      <h2>Como funciona</h2>
-      <p class="intro">Do pedido à retirada, sem precisar sair de casa até a fórmula ficar pronta.</p>
-      <ol class="passos">
-        <li><h3>Envie sua receita</h3><p>Pelo formulário abaixo ou com uma foto no WhatsApp.</p></li>
-        <li><h3>Receba o orçamento</h3><p>Respondemos com o valor e o prazo da sua fórmula.</p></li>
-        <li><h3>Manipulamos</h3><p>Sua fórmula é preparada no nosso laboratório.</p></li>
-        <li><h3>Retire na farmácia</h3><p>Na Rua Raul Soares, 15, no Centro de Caratinga.</p></li>
-      </ol>
+  <section class="secao diferenca" id="diferenca">
+    <div class="moldura" data-revelar>
+      <h2>Pronto da prateleira ou manipulado?</h2>
+      <p>Os dois têm o seu lugar. A fórmula manipulada é feita quando o seu tratamento pede algo que a caixa pronta não tem.</p>
+      <table class="tabela">
+        <thead>
+          <tr><th scope="col"><span class="so-leitor">Item</span></th><th scope="col">Pronto da prateleira</th><th scope="col">Manipulado na Biofarma</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Dose</th><td data-coluna="Pronto da prateleira">As doses que a indústria fabrica</td><td data-coluna="Manipulado na Biofarma">A dose que o profissional indicou pra você</td></tr>
+          <tr><th scope="row">Ativos</th><td data-coluna="Pronto da prateleira">Em geral, um produto pra cada ativo</td><td data-coluna="Manipulado na Biofarma">Vários ativos na mesma cápsula, quando indicado</td></tr>
+          <tr><th scope="row">Forma</th><td data-coluna="Pronto da prateleira">A que existe à venda</td><td data-coluna="Manipulado na Biofarma">Cápsula, creme, gotas, xarope ou sachê</td></tr>
+          <tr><th scope="row">Quantidade</th><td data-coluna="Pronto da prateleira">A caixa fechada</td><td data-coluna="Manipulado na Biofarma">A quantidade do seu tratamento</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
-  <section class="local" id="onde-estamos">
-    <div class="container">
-      <div class="dados-local">
-        <h2>Onde estamos</h2>
+  <section class="secao farmacia" id="farmacia">
+    <div class="moldura">
+      <figure data-revelar><img src="img/frasco.jpg" alt="Potes de fórmulas da Biofarma sobre a bancada de mármore" width="670" height="1200" loading="lazy"></figure>
+      <div data-revelar>
+        <h2>Desde 2010 no Centro de Caratinga.</h2>
+        <p class="apoio">A Biofarma abriu as portas em 2 de agosto de 2010, na Rua Raul Soares. Cada fórmula é preparada aqui, no nosso laboratório, sob a responsabilidade de um farmacêutico.</p>
+        <div class="numeros"><span class="grande" data-anos>16</span><p>anos manipulando fórmulas pra Caratinga e região.</p></div>
+        <div class="responsavel-tecnico">
+          <strong>Ilber Valadares da Silva Araujo</strong>
+          <span>Farmacêutico responsável · CRF-MG 40262</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao duvidas" id="duvidas">
+    <div class="moldura">
+      <div class="lado">
+        <h2>Dúvidas antes de pedir.</h2>
+        <p>Não achou a sua? Pergunte pelo WhatsApp, a gente responde por lá.</p>
+      </div>
+      <div class="perguntas" data-revelar>
+        <details open>
+          <summary>Preciso de receita?</summary>
+          <p>Para medicamentos, sim: a fórmula é preparada a partir da receita do médico, dentista ou nutricionista. As vitaminas e suplementos da loja podem ser pedidos direto pelo site.</p>
+        </details>
+        <details>
+          <summary>Quanto tempo a fórmula leva pra ficar pronta?</summary>
+          <p>Depende da fórmula. O prazo vem junto com o orçamento, antes de você confirmar o pedido.</p>
+        </details>
+        <details>
+          <summary>O orçamento tem custo?</summary>
+          <p>Não. Você manda a receita, recebe o valor e decide se quer manipular.</p>
+        </details>
+        <details>
+          <summary>Como recebo a minha fórmula?</summary>
+          <p>A retirada é na farmácia, na Rua Raul Soares, 15, no Centro. Avisamos pelo WhatsApp quando estiver pronta.</p>
+        </details>
+        <details>
+          <summary>Tem desconto?</summary>
+          <p>Na loja do site, levando 3 produtos ou mais, o pedido sai com 5% de desconto.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao contato" id="contato">
+    <div class="moldura">
+      <div data-revelar>
+        <h2>Rua Raul Soares, 15, no Centro.</h2>
         <dl>
-          <dt>Endereço</dt>
-          <dd>Rua Raul Soares, 15 - Centro, Caratinga - MG</dd>
-          <dt>Horário</dt>
-          <dd>Seg a Sex das 8h às 18h, Sáb das 8h às 12h</dd>
-          <dt>Telefones</dt>
-          <dd><a href="tel:+553333210000">(33) 3321-0000</a> / <a href="tel:+553333211221">(33) 3321-1221</a></dd>
-          <dt>Instagram</dt>
-          <dd><a href="https://www.instagram.com/biof_arma/" target="_blank" rel="noopener">@biof_arma</a></dd>
+          <div><dt>Horário</dt><dd>Segunda a sexta, das 8h às 18h<br>Sábado, das 8h às 12h<br><span class="status" data-status></span></dd></div>
+          <div><dt>Telefones</dt><dd><a href="tel:+553333210000">(33) 3321-0000</a> · <a href="tel:+553333211221">(33) 3321-1221</a></dd></div>
+          <div><dt>WhatsApp</dt><dd><a href="#" data-whatsapp="">(33) 98424-6633</a></dd></div>
+          <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/biofarma_caratinga/" target="_blank" rel="noopener">@biofarma_caratinga</a></dd></div>
         </dl>
-        <a class="botao botao-zap" href="#" data-whatsapp>Falar no WhatsApp</a>
+        <div class="acoes">
+          <a class="botao botao-principal" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+Raul+Soares,+15+-+Centro,+Caratinga+-+MG" target="_blank" rel="noopener">Traçar rota <span class="seta" aria-hidden="true">→</span></a>
+        </div>
       </div>
       <div class="mapa">
-        <iframe title="Mapa da Biofarma no Centro de Caratinga" src="https://www.google.com/maps?q=Rua+Raul+Soares,+15,+Centro,+Caratinga+-+MG&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <iframe title="Mapa da Biofarma na Rua Raul Soares, 15, Centro de Caratinga" src="https://www.google.com/maps?q=Rua+Raul+Soares,+15+-+Centro,+Caratinga+-+MG&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
     </div>
   </section>
 
+  <section class="secao final">
+    <div class="moldura" data-revelar>
+      <div>
+        <h2>Mande a foto da sua receita.</h2>
+        <p>Respondemos pelo WhatsApp com o valor e o prazo da sua fórmula.</p>
+      </div>
+      <a class="botao botao-claro" href="#" data-whatsapp="Olá! Quero fazer um orçamento. Vou enviar a foto da receita.">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg>
+        Abrir o WhatsApp
+      </a>
+    </div>
+  </section>
 </main>
 
-<footer>
-  <div class="container">
-    <div>
-      <strong>Biofarma</strong>
-      <p>Farmácia de Manipulação<br>Rua Raul Soares, 15 - Centro, Caratinga - MG</p>
+<footer class="rodape">
+  <div class="moldura">
+    <div class="grade">
+      <div>
+        <h2>Biofarma Farmácia de Manipulação</h2>
+        <p>Rua Raul Soares, 15 - Centro<br>Caratinga - MG</p>
+      </div>
+      <div>
+        <h2>Contato</h2>
+        <p><a href="tel:+553333210000">(33) 3321-0000</a><br><a href="tel:+553333211221">(33) 3321-1221</a><br><a href="#" data-whatsapp="">WhatsApp (33) 98424-6633</a><br><a href="https://www.instagram.com/biofarma_caratinga/" target="_blank" rel="noopener">@biofarma_caratinga</a></p>
+      </div>
+      <div>
+        <h2>Responsável técnico</h2>
+        <p>Ilber Valadares da Silva Araujo<br>CRF-MG 40262</p>
+      </div>
     </div>
-    <div>
-      <h3>Responsável técnico</h3>
-      <p>Ilber Valadares da Silva Araujo<br><span class=>CRF-MG 40262</span></p>
+    <p class="nome" aria-hidden="true">Biofarma</p>
+    <div class="legal">
+      <span>© <span data-ano-atual>2026</span> Biofarma Farmácia de Manipulação · CNPJ 11.730.825/0001-88</span>
+      <span><a href="loja.html">Produtos</a> · <a href="#como-pedir">Como pedir</a> · <a href="#contato">Onde estamos</a></span>
     </div>
-    <div>
-      <h3>Contato</h3>
-      <p><a href="tel:+553333210000">(33) 3321-0000</a> / <a href="tel:+553333211221">(33) 3321-1221</a></p>
-      <p><a href="https://www.instagram.com/biof_arma/" target="_blank" rel="noopener">@biof_arma</a></p>
-    </div>
-    <p class="rodape-final">© <span id="ano"></span> Biofarma Farmácia de Manipulação. <span class=>CNPJ  11.730.825/0001-88</span></p>
   </div>
 </footer>
 
-<a class="botao botao-zap flutuante" href="#" data-whatsapp aria-label="Falar no WhatsApp">
+<a class="zap-flutuante" href="#" data-whatsapp="Olá! Quero fazer um orçamento. Vou enviar a foto da receita." aria-label="Enviar receita pelo WhatsApp">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg>
-  <span>WhatsApp</span>
+  Enviar receita
 </a>
 
 <script src="config.js"></script>
-<script src="colmeia.js"></script>
+<script src="produtos.js"></script>
+<script src="site.js"></script>
 <script>
-  const TEMPO_CARREGANDO = 1700;
-  const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const telaCarregando = document.getElementById("carregando");
-  const formulario = document.getElementById("form-orcamento");
-  const caixaErros = document.getElementById("erros");
-  const botaoMenu = document.getElementById("abrir-menu");
-  const menu = document.getElementById("menu");
-  const topo = document.querySelector(".topo");
-  const numeroAnos = document.getElementById("numero-anos");
+  (function () {
+    const formatoReal = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 
-  document.getElementById("ano").textContent = new Date().getFullYear();
-
-  function linkWhatsapp(mensagem) {
-    return "https://wa.me/" + NUMERO_WHATSAPP + "?text=" + encodeURIComponent(mensagem);
-  }
-
-  document.querySelectorAll("[data-whatsapp]").forEach(function (link) {
-    link.href = linkWhatsapp(MENSAGEM_PADRAO);
-    link.target = "_blank";
-    link.rel = "noopener";
-  });
-
-  setTimeout(function () {
-    telaCarregando.classList.add("saindo");
-    document.body.classList.add("pronto");
-    setTimeout(function () {
-      telaCarregando.remove();
-    }, 400);
-  }, TEMPO_CARREGANDO);
-
-  function calcularAnos() {
-    const hoje = new Date();
-    let anos = hoje.getFullYear() - 2010;
-    if (hoje.getMonth() < 7 || (hoje.getMonth() === 7 && hoje.getDate() < 2)) {
-      anos = anos - 1;
+    function menorPreco(produto) {
+      let menor = null;
+      produto.formas.forEach(function (forma) {
+        forma.opcoes.forEach(function (opcao) {
+          if (typeof opcao.preco === "number") {
+            if (menor === null || opcao.preco < menor) {
+              menor = opcao.preco;
+            }
+          }
+        });
+      });
+      return menor;
     }
-    return anos;
-  }
 
-  function contarAnos(elemento) {
-    const destino = calcularAnos();
-    if (reduzirMovimento) {
-      elemento.textContent = String(destino);
-      return;
+    function descreverPrimeiraOpcao(produto) {
+      const forma = produto.formas[0];
+      const opcao = forma.opcoes[0];
+      let quantidade = "";
+      if (opcao.rotulo) {
+        quantidade = opcao.rotulo;
+      } else if (forma.unidade === "g") {
+        quantidade = opcao.quantidade + " g";
+      } else {
+        quantidade = opcao.quantidade + " " + forma.unidade;
+      }
+      let uso = "Uso oral";
+      if (forma.nome === "Creme") {
+        uso = "Uso externo";
+      }
+      return quantidade + " · " + uso;
     }
-    const duracao = 1600;
-    const inicio = performance.now();
-    function passo(agora) {
-      const progresso = Math.min((agora - inicio) / duracao, 1);
-      const suavizado = 1 - Math.pow(1 - progresso, 3);
-      elemento.textContent = String(Math.round(destino * suavizado));
-      if (progresso < 1) {
-        requestAnimationFrame(passo);
+
+    const vitrine = document.getElementById("vitrine");
+    if (vitrine && typeof PRODUTOS !== "undefined") {
+      PRODUTOS.forEach(function (produto) {
+        const link = document.createElement("a");
+        link.href = "loja.html#" + produto.id;
+        const quadro = document.createElement("div");
+        quadro.className = "quadro";
+        const img = document.createElement("img");
+        img.src = produto.foto;
+        img.alt = produto.nome;
+        img.loading = "lazy";
+        img.width = 600;
+        img.height = 800;
+        quadro.appendChild(img);
+        const titulo = document.createElement("h3");
+        titulo.textContent = produto.nome;
+        const valor = document.createElement("p");
+        valor.className = "valor";
+        const menor = menorPreco(produto);
+        if (menor === null) {
+          valor.textContent = "Preço sob consulta";
+        } else {
+          valor.append("a partir de ");
+          const forte = document.createElement("strong");
+          forte.textContent = formatoReal.format(menor);
+          valor.appendChild(forte);
+        }
+        link.appendChild(quadro);
+        link.appendChild(titulo);
+        link.appendChild(valor);
+        vitrine.appendChild(link);
+      });
+    }
+
+    const precoExemplo = document.querySelector("[data-preco-exemplo]");
+    if (precoExemplo && typeof PRODUTOS !== "undefined") {
+      const d3 = PRODUTOS.find(function (p) {
+        return p.id === "vitamina-d3";
+      });
+      if (d3) {
+        const opcao = d3.formas[0].opcoes.find(function (o) {
+          return o.quantidade === 60;
+        });
+        if (opcao && typeof opcao.preco === "number") {
+          precoExemplo.textContent = formatoReal.format(opcao.preco);
+        }
       }
     }
-    requestAnimationFrame(passo);
-  }
 
-  function atualizarTopo() {
-    if (window.scrollY > 10) {
-      topo.classList.add("rolado");
-    } else {
-      topo.classList.remove("rolado");
-    }
-  }
-  window.addEventListener("scroll", atualizarTopo, { passive: true });
-  atualizarTopo();
-
-  const seletoresRevelar = "section h2, section .intro, .marco, .servico, .passos, .cartao-farmaceutico, .painel-frasco, .destaques li, .formulario, .mapa, .dados-local dl, .faixa .container > div";
-  const alvosRevelar = Array.prototype.filter.call(document.querySelectorAll(seletoresRevelar), function (elemento) {
-    return !elemento.closest(".hero");
-  });
-
-  if ("IntersectionObserver" in window && !reduzirMovimento) {
-    alvosRevelar.forEach(function (elemento) {
-      const irmaos = Array.prototype.filter.call(elemento.parentElement.children, function (filho) {
-        return filho.matches(seletoresRevelar);
-      });
-      const posicao = irmaos.indexOf(elemento);
-      elemento.classList.add("revelar");
-      elemento.style.transitionDelay = ((posicao % 6) * 90) + "ms";
-    });
-    const observador = new IntersectionObserver(function (entradas) {
-      entradas.forEach(function (entrada) {
-        if (entrada.isIntersecting) {
-          entrada.target.classList.add("visivel");
-          if (entrada.target.classList.contains("marco")) {
-            contarAnos(numeroAnos);
+    const mensagens = document.getElementById("mensagens");
+    if (mensagens) {
+      const baloes = Array.from(mensagens.querySelectorAll(".balao"));
+      const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function mostrarTudo() {
+        baloes.forEach(function (b) {
+          b.classList.add("chegou");
+        });
+      }
+      if (reduzir || !("IntersectionObserver" in window)) {
+        mostrarTudo();
+      } else {
+        const digitando = document.createElement("div");
+        digitando.className = "digitando";
+        digitando.setAttribute("aria-hidden", "true");
+        digitando.innerHTML = "<i></i><i></i><i></i>";
+        let comecou = false;
+        const obs = new IntersectionObserver(function (entradas) {
+          if (!entradas[0].isIntersecting || comecou) {
+            return;
           }
-          observador.unobserve(entrada.target);
+          comecou = true;
+          obs.disconnect();
+          let tempo = 300;
+          baloes.forEach(function (balao) {
+            const daFarmacia = balao.classList.contains("farmacia");
+            if (daFarmacia) {
+              setTimeout(function () {
+                mensagens.insertBefore(digitando, balao);
+              }, tempo);
+              tempo = tempo + 1300;
+            }
+            setTimeout(function () {
+              if (digitando.parentNode) {
+                digitando.remove();
+              }
+              balao.classList.add("chegou");
+            }, tempo);
+            tempo = tempo + 900;
+          });
+        }, { threshold: 0.45 });
+        obs.observe(mensagens);
+      }
+    }
+
+    const seletor = document.getElementById("formula-rotulo");
+    const campoNome = document.getElementById("nome-rotulo");
+    const etiqueta = document.getElementById("etiqueta");
+    const fotoRotulo = document.getElementById("foto-rotulo");
+    const pedirRotulo = document.getElementById("pedir-rotulo");
+    if (seletor && typeof PRODUTOS !== "undefined") {
+      PRODUTOS.forEach(function (produto) {
+        const opcao = document.createElement("option");
+        opcao.value = produto.id;
+        opcao.textContent = produto.nome;
+        seletor.appendChild(opcao);
+      });
+      seletor.value = "vitamina-d3";
+      document.getElementById("etiqueta-data").textContent = new Date().toLocaleDateString("pt-BR");
+
+      let temporizador = null;
+      function imprimir() {
+        etiqueta.classList.remove("imprimindo");
+        void etiqueta.offsetWidth;
+        etiqueta.classList.add("imprimindo");
+      }
+
+      function atualizar(trocouProduto) {
+        const produto = PRODUTOS.find(function (p) {
+          return p.id === seletor.value;
+        });
+        if (!produto) {
+          return;
+        }
+        const nome = campoNome.value.trim();
+        let nomeMostrado = "Maria Aparecida";
+        if (nome) {
+          nomeMostrado = nome;
+        }
+        document.getElementById("etiqueta-nome").textContent = nomeMostrado;
+        document.getElementById("etiqueta-formula").textContent = produto.nome;
+        document.getElementById("etiqueta-detalhes").textContent = descreverPrimeiraOpcao(produto);
+        if (trocouProduto) {
+          fotoRotulo.classList.add("trocando");
+          setTimeout(function () {
+            fotoRotulo.src = produto.foto;
+            fotoRotulo.alt = "Pote de " + produto.nome + " da Biofarma";
+            fotoRotulo.classList.remove("trocando");
+          }, 260);
+          imprimir();
+        }
+        let mensagem = "Olá! Quero um orçamento de " + produto.nome + ".";
+        if (nome) {
+          mensagem = "Olá! Sou " + nome + " e quero um orçamento de " + produto.nome + ".";
+        }
+        pedirRotulo.href = window.linkWhatsapp(mensagem);
+      }
+
+      seletor.addEventListener("change", function () {
+        atualizar(true);
+      });
+      campoNome.addEventListener("input", function () {
+        atualizar(false);
+        clearTimeout(temporizador);
+        temporizador = setTimeout(imprimir, 450);
+      });
+      document.getElementById("montar").addEventListener("submit", function (evento) {
+        evento.preventDefault();
+        window.open(pedirRotulo.href, "_blank", "noopener");
+      });
+      atualizar(false);
+    }
+
+    const categorias = document.querySelectorAll("#categorias li");
+    const fotoCategoria = document.getElementById("foto-categoria");
+    const legendaCategoria = document.getElementById("legenda-categoria");
+    if (fotoCategoria) {
+      categorias.forEach(function (item, i) {
+        const img = new Image();
+        img.src = item.getAttribute("data-foto");
+        item.tabIndex = 0;
+        function ativar() {
+          categorias.forEach(function (c) {
+            c.classList.remove("ativa");
+          });
+          item.classList.add("ativa");
+          if (fotoCategoria.getAttribute("src") === item.getAttribute("data-foto")) {
+            return;
+          }
+          fotoCategoria.style.opacity = "0";
+          setTimeout(function () {
+            fotoCategoria.src = item.getAttribute("data-foto");
+            legendaCategoria.textContent = item.getAttribute("data-legenda");
+            fotoCategoria.style.opacity = "1";
+          }, 220);
+        }
+        item.addEventListener("mouseenter", ativar);
+        item.addEventListener("focus", ativar);
+        if (i === 0) {
+          item.classList.add("ativa");
         }
       });
-    }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
-    alvosRevelar.forEach(function (elemento) {
-      observador.observe(elemento);
-    });
-  } else {
-    alvosRevelar.forEach(function (elemento) {
-      elemento.classList.add("visivel");
-    });
-    numeroAnos.textContent = String(calcularAnos());
-  }
-
-  const painelFrasco = document.querySelector(".painel-frasco");
-  const fotoFrasco = painelFrasco.querySelector("img");
-  painelFrasco.addEventListener("pointermove", function (evento) {
-    if (evento.pointerType === "mouse" && !reduzirMovimento) {
-      const caixa = painelFrasco.getBoundingClientRect();
-      const x = (evento.clientX - caixa.left) / caixa.width - 0.5;
-      const y = (evento.clientY - caixa.top) / caixa.height - 0.5;
-      fotoFrasco.style.transform = "rotateY(" + (x * 10).toFixed(2) + "deg) rotateX(" + (-y * 10).toFixed(2) + "deg) scale(1.02)";
     }
-  });
-  painelFrasco.addEventListener("pointerleave", function () {
-    fotoFrasco.style.transform = "";
-  });
-
-  botaoMenu.addEventListener("click", function () {
-    const aberto = menu.classList.toggle("aberto");
-    if (aberto) {
-      botaoMenu.setAttribute("aria-expanded", "true");
-    } else {
-      botaoMenu.setAttribute("aria-expanded", "false");
-    }
-  });
-
-  menu.querySelectorAll("a").forEach(function (link) {
-    link.addEventListener("click", function () {
-      menu.classList.remove("aberto");
-      botaoMenu.setAttribute("aria-expanded", "false");
-    });
-  });
-
-  function validar(dados) {
-    const erros = [];
-    if (dados.nomeCliente.trim() === "") {
-      erros.push("Informe seu nome.");
-    }
-    if (!/^\d{10,11}$/.test(dados.telefone.trim())) {
-      erros.push("Telefone com DDD, só números.");
-    }
-    if (dados.descricao.trim() === "") {
-      erros.push("Descreva o que você precisa manipular.");
-    }
-    return erros;
-  }
-
-  formulario.addEventListener("submit", function (evento) {
-    evento.preventDefault();
-    const dados = Object.fromEntries(new FormData(formulario));
-    const erros = validar(dados);
-    if (erros.length > 0) {
-      caixaErros.textContent = erros.join(" ");
-    } else {
-      caixaErros.textContent = "";
-      const mensagem = "Olá! Gostaria de um orçamento.\n"
-        + "Nome: " + dados.nomeCliente.trim() + "\n"
-        + "Telefone: " + dados.telefone.trim() + "\n"
-        + "O que preciso: " + dados.descricao.trim();
-      window.open(linkWhatsapp(mensagem), "_blank", "noopener");
-    }
-  });
+  })();
 </script>
 </body>
 </html>
