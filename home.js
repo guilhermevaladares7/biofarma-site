@@ -151,17 +151,24 @@
       }
     }
 
-    function tocar() {
+    function tocar(rapido) {
       limpar();
       rodando = true;
       let tempo = 400;
+      let digitar = 1400;
+      let intervalo = 1100;
+      if (rapido === true) {
+        tempo = 150;
+        digitar = 800;
+        intervalo = 650;
+      }
       baloes.forEach(function (balao) {
         const daLoja = balao.classList.contains("loja");
         if (daLoja) {
           timers.push(setTimeout(function () {
             mensagens.insertBefore(digitando, balao);
           }, tempo));
-          tempo = tempo + 1400;
+          tempo = tempo + digitar;
         }
         timers.push(setTimeout(function () {
           if (digitando.parentNode) {
@@ -170,7 +177,7 @@
           balao.classList.add("chegou");
           marcarPasso(parseInt(balao.getAttribute("data-passo"), 10));
         }, tempo));
-        tempo = tempo + 1100;
+        tempo = tempo + intervalo;
       });
       timers.push(setTimeout(function () {
         rodando = false;
@@ -193,8 +200,47 @@
     }
     const rever = document.getElementById("rever-conversa");
     if (rever) {
-      rever.addEventListener("click", tocar);
+      rever.addEventListener("click", function () {
+        tocar(false);
+      });
     }
+
+    function escrever(balao, partes, hora) {
+      balao.textContent = "";
+      partes.forEach(function (parte) {
+        if (parte.forte) {
+          const forte = document.createElement("strong");
+          forte.textContent = parte.texto;
+          balao.appendChild(forte);
+        } else {
+          balao.appendChild(document.createTextNode(parte.texto));
+        }
+      });
+      const span = document.createElement("span");
+      span.className = "hora";
+      span.textContent = hora;
+      balao.appendChild(span);
+    }
+
+    const legendaConversa = document.getElementById("legenda-conversa");
+    let esperaPedido = null;
+    document.addEventListener("pedido-montado", function (e) {
+      const produto = e.detail.produto;
+      const opcao = e.detail.opcao;
+      const descricao = produto.nome + ", " + opcao.quantidade + " cápsulas";
+      escrever(baloes[0], [{ texto: "Olá! Montei pelo site: " + descricao + "." }], "14:02");
+      escrever(baloes[1], [{ texto: "Boa tarde! " + descricao + ": " }, { texto: formatoReal.format(opcao.preco), forte: true }, { texto: ". Posso manipular?" }], "14:03");
+      if (legendaConversa) {
+        legendaConversa.textContent = "Assim chega o seu pedido";
+      }
+      clearTimeout(esperaPedido);
+      if (reduzir) {
+        return;
+      }
+      esperaPedido = setTimeout(function () {
+        tocar(true);
+      }, 450);
+    });
   }
 
   const seletor = document.getElementById("formula-rotulo");
@@ -263,6 +309,12 @@
       window.open(pedirRotulo.href, "_blank", "noopener");
     });
     atualizar(false);
+    document.addEventListener("pedido-montado", function (e) {
+      if (seletor.value !== e.detail.produto.id) {
+        seletor.value = e.detail.produto.id;
+        atualizar(true);
+      }
+    });
   }
 
   const trilha = document.getElementById("trilha");

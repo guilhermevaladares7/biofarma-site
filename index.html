@@ -92,18 +92,49 @@
   .faixa span, .faixa a { color: #fff; font-size: .94rem; text-decoration: none; }
   .faixa a:hover { text-decoration: underline; }
 
-  .pedir .container { display: grid; grid-template-columns: 1fr 420px; gap: 56px; align-items: center; }
-  .passos { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-  .passo { display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start; padding: 18px 20px; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--linha); transition: box-shadow .35s var(--curva), transform .35s var(--curva), background-color .35s; }
-  .passo .numero { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--ceu); color: var(--azul); font-family: var(--titulo); font-weight: 800; font-size: 1.05rem; transition: background-color .35s, color .35s; }
-  .passo h3 { margin-bottom: 4px; }
-  .passo p { color: var(--cinza); font-size: .95rem; }
-  .passo.ativo { box-shadow: inset 0 0 0 2px var(--azul), 0 14px 30px rgba(29, 59, 198, .12); transform: translateX(6px); }
+  .topo-pedir { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 26px; }
+  .topo-pedir .topo-secao { margin-bottom: 0; }
+  .topo-pedir > p { color: var(--cinza); max-width: 52ch; }
+  .passos { list-style: none; margin: 0 0 20px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .passo { display: grid; grid-template-columns: 38px 1fr; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--linha); transition: box-shadow .35s var(--curva), transform .35s var(--curva); }
+  .passo .numero { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--ceu); color: var(--azul); font-family: var(--titulo); font-weight: 800; transition: background-color .35s, color .35s; }
+  .passo h3 { font-size: .98rem; line-height: 1.25; }
+  .passo p { color: var(--cinza); font-size: .8rem; line-height: 1.35; margin-top: 2px; }
+  .passo.ativo { box-shadow: inset 0 0 0 2px var(--azul), 0 12px 26px rgba(29, 59, 198, .12); transform: translateY(-3px); }
   .passo.ativo .numero { background: var(--azul); color: #fff; }
   .passo.feito .numero { background: var(--azul-escuro); color: #fff; }
 
+  .pedido-demo { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; align-items: start; }
+  .montador { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 24px; padding: 18px; border-radius: 26px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--linha), var(--sombra); }
+  .palco-capsula { position: relative; min-height: 470px; border-radius: 20px; overflow: hidden; background: var(--ceu) var(--colmeia); }
+  .palco-capsula canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
+  .contagem-capsulas { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); white-space: nowrap; background: #fff; border-radius: 999px; padding: 6px 14px; font-size: .84rem; font-weight: 700; color: var(--azul-escuro); box-shadow: 0 6px 16px rgba(8, 17, 58, .1); }
+  .contagem-capsulas strong { font-family: var(--titulo); font-size: 1.05rem; color: var(--azul); font-variant-numeric: tabular-nums; }
+  .controles { display: flex; flex-direction: column; gap: 16px; padding: 8px 6px 6px 0; min-width: 0; }
+  .controles h3 { font-size: 1.25rem; }
+  .controles .sub { color: var(--cinza); font-size: .9rem; margin-top: -10px; }
+  .campo { display: grid; gap: 6px; font-weight: 700; font-size: .84rem; color: var(--azul-escuro); }
+  .campo select { width: 100%; min-width: 0; height: 48px; padding: 0 14px; border-radius: 14px; border: 1.5px solid var(--linha); background: #fff; font-size: .98rem; font-weight: 600; color: var(--texto); transition: border-color .2s, box-shadow .2s; }
+  .campo select:focus { outline: none; border-color: var(--azul); box-shadow: 0 0 0 4px rgba(29, 59, 198, .12); }
+  .grupo-qtd { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .grupo-qtd legend { padding: 0; margin-bottom: 6px; font-weight: 700; font-size: .84rem; color: var(--azul-escuro); }
+  .chips-qtd { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip-qtd { border: 1.5px solid var(--linha); background: #fff; border-radius: 999px; padding: 8px 14px; font-size: .9rem; font-weight: 700; color: var(--texto); cursor: pointer; transition: background-color .2s, border-color .2s, color .2s, transform .2s var(--curva); }
+  .chip-qtd:hover { border-color: var(--azul); }
+  .chip-qtd:active { transform: scale(.96); }
+  .chip-qtd[aria-pressed="true"] { background: var(--azul); border-color: var(--azul); color: #fff; }
+  .ativos { display: flex; flex-wrap: wrap; gap: 6px; min-height: 28px; }
+  .ativo-item { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px 4px 6px; border-radius: 999px; background: var(--fundo-suave); font-size: .8rem; font-weight: 600; color: var(--texto); animation: chegar .4s var(--curva); }
+  .ativo-item i { width: 14px; height: 14px; border-radius: 50%; background: var(--cor); box-shadow: inset 0 0 0 1px rgba(8, 17, 58, .15); flex: none; }
+  .preco-montador { margin-top: auto; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1.5px dashed var(--linha); }
+  .preco-montador small { color: var(--cinza); font-weight: 600; font-size: .86rem; }
+  .preco-montador strong { font-family: var(--titulo); font-weight: 800; font-size: 1.9rem; color: var(--azul-escuro); font-variant-numeric: tabular-nums; }
+  .montador .botao-zap { width: 100%; }
+  .link-receita { align-self: center; font-size: .86rem; font-weight: 700; color: var(--azul); text-decoration: none; }
+  .link-receita:hover { text-decoration: underline; }
+
   .celular { position: relative; border-radius: 36px; padding: 10px; background: var(--azul-escuro); box-shadow: var(--sombra-forte); }
-  .tela { border-radius: 28px; overflow: hidden; background: #efe7dd; display: flex; flex-direction: column; height: 540px; }
+  .tela { border-radius: 28px; overflow: hidden; background: #efe7dd; display: flex; flex-direction: column; height: 470px; }
   .tela-topo { display: flex; align-items: center; gap: 10px; padding: 14px 16px; background: #075e54; color: #fff; }
   .tela-topo .avatar { width: 38px; height: 38px; border-radius: 50%; background: #fff; display: grid; place-items: center; overflow: hidden; }
   .tela-topo .avatar img { width: 34px; height: auto; }
@@ -281,12 +312,15 @@
   }
   @media (max-width: 900px) {
     .hero { padding: 36px 0 56px; }
-    .hero .container, .pedir .container, .rotulo .container, .farmacia .container, .duvidas .container, .contato .container { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .topo-pedir { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .passos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pedido-demo { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .lado-celular { width: 100%; max-width: 400px; justify-self: center; }
+    .hero .container, .rotulo .container, .farmacia .container, .duvidas .container, .contato .container { grid-template-columns: minmax(0, 1fr); gap: 32px; }
     .vitrine-hero { width: min(80%, 340px); margin-top: 8px; }
     .cartao-flutuante.c1 { left: -12%; }
     .cartao-flutuante.c2 { right: -12%; }
     .faixa .container { grid-template-columns: 1fr 1fr; }
-    .pedir .celular { max-width: 400px; width: 100%; justify-self: center; }
     .processo .trilha { grid-template-columns: 1fr 1fr; gap: 28px 18px; }
     .processo .linha-progresso { display: none; }
     .manipulamos .container { grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -307,7 +341,13 @@
     .faixa .container { grid-template-columns: 1fr; gap: 12px; }
     .cartao-flutuante { font-size: .78rem; padding: 10px 12px; }
     .cartao-flutuante.c2 { max-width: 190px; right: -14%; }
-    .tela { height: 500px; }
+    .tela { height: 440px; }
+    .montador { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 12px; }
+    .palco-capsula { min-height: 340px; }
+    .controles { padding: 4px 6px 8px; }
+    .passo { grid-template-columns: 32px 1fr; gap: 10px; padding: 10px 12px; }
+    .passo .numero { width: 32px; height: 32px; font-size: .9rem; }
+    .passo p { display: none; }
     .final .pilula.p1 { display: none; }
     .duvidas .topo-secao { margin-bottom: 0; }
     .final .pilula.p3 { display: none; }
@@ -393,20 +433,45 @@
 
   <section class="secao pedir" id="como-pedir">
     <div class="container">
-      <div>
+      <div class="topo-pedir">
         <div class="topo-secao" data-revelar>
           <span class="etiqueta-secao">Como pedir</span>
-          <h2>Do WhatsApp até a sua fórmula pronta</h2>
-          <p>Você não precisa vir até a farmácia pra fazer o orçamento. Olha como funciona:</p>
+          <h2>Monte sua cápsula e peça pelo WhatsApp</h2>
         </div>
-        <ol class="passos" id="passos">
-          <li class="passo" data-revelar><span class="numero">1</span><div><h3>Mande a foto da receita</h3><p>Do médico, do dentista ou do nutricionista, direto no WhatsApp.</p></div></li>
-          <li class="passo" data-revelar style="--i:1"><span class="numero">2</span><div><h3>Receba o orçamento</h3><p>Respondemos com o valor e o prazo antes de qualquer coisa.</p></div></li>
-          <li class="passo" data-revelar style="--i:2"><span class="numero">3</span><div><h3>A gente manipula</h3><p>Sua fórmula é preparada no nosso laboratório, com pesagem computadorizada.</p></div></li>
-          <li class="passo" data-revelar style="--i:3"><span class="numero">4</span><div><h3>Retire na farmácia</h3><p>Avisamos pelo WhatsApp quando estiver pronta, na Rua Raul Soares, 15.</p></div></li>
-        </ol>
+        <p data-revelar style="--i:1">Escolha a fórmula e a quantidade, e veja na conversa como o seu pedido chega até nós. Tem receita? Mande a foto que a gente faz o orçamento.</p>
       </div>
-      <div data-revelar>
+      <ol class="passos" id="passos">
+        <li class="passo" data-revelar><span class="numero">1</span><div><h3>Monte ou mande a receita</h3><p>Aqui no site ou com a foto da receita</p></div></li>
+        <li class="passo" data-revelar style="--i:1"><span class="numero">2</span><div><h3>Receba o orçamento</h3><p>Valor e prazo antes de qualquer coisa</p></div></li>
+        <li class="passo" data-revelar style="--i:2"><span class="numero">3</span><div><h3>A gente manipula</h3><p>No nosso laboratório, com pesagem computadorizada</p></div></li>
+        <li class="passo" data-revelar style="--i:3"><span class="numero">4</span><div><h3>Retire na farmácia</h3><p>Rua Raul Soares, 15, no Centro</p></div></li>
+      </ol>
+      <div class="pedido-demo">
+        <div class="montador" data-revelar>
+          <div class="palco-capsula">
+            <canvas id="capsula" role="img" aria-label="Cápsula da Biofarma sendo preenchida com os ativos da fórmula escolhida"></canvas>
+            <span class="contagem-capsulas"><strong id="qtd-capsulas">60</strong> cápsulas</span>
+          </div>
+          <div class="controles">
+            <h3>Monte sua cápsula</h3>
+            <p class="sub">Vitaminas e suplementos da nossa loja, com preço na hora.</p>
+            <label class="campo">Fórmula
+              <select id="produto-capsula"></select>
+            </label>
+            <fieldset class="grupo-qtd">
+              <legend>Quantidade</legend>
+              <div class="chips-qtd" id="chips-qtd"></div>
+            </fieldset>
+            <div class="ativos" id="ativos"></div>
+            <div class="preco-montador"><small>Valor do pote</small><strong id="preco-capsula" aria-live="polite">R$ 53,00</strong></div>
+            <a class="botao botao-zap" id="pedir-capsula" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg>
+              Pedir pelo WhatsApp
+            </a>
+            <a class="link-receita" href="#" data-whatsapp="Olá! Quero fazer um orçamento. Vou enviar a foto da receita.">Tenho receita: mandar a foto →</a>
+          </div>
+        </div>
+        <div class="lado-celular" data-revelar style="--i:1">
         <div class="celular" aria-label="Exemplo de conversa de pedido pelo WhatsApp">
           <div class="tela">
             <div class="tela-topo">
@@ -426,7 +491,8 @@
             <div class="tela-base" aria-hidden="true"><span>Mensagem</span><i></i></div>
           </div>
         </div>
-        <div class="legenda-demo"><span>Exemplo de pedido pelo WhatsApp</span><button class="rever" type="button" id="rever-conversa">Ver de novo ↻</button></div>
+        <div class="legenda-demo"><span id="legenda-conversa">Exemplo de pedido pelo WhatsApp</span><button class="rever" type="button" id="rever-conversa">Ver de novo ↻</button></div>
+        </div>
       </div>
     </div>
   </section>
@@ -728,5 +794,6 @@
 <script src="produtos.js"></script>
 <script src="site.js"></script>
 <script src="home.js"></script>
+<script src="capsula.js"></script>
 </body>
 </html>
