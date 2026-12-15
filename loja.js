@@ -343,6 +343,7 @@
       const adicionar = criarElemento("button", "botao botao-azul adicionar", "Adicionar ao carrinho");
       adicionar.type = "button";
       adicionar.addEventListener("click", function () {
+        voarProCarrinho(adicionar, estado.quantidade);
         adicionarAoCarrinho(produto.id, estado.formaIndex, estado.opcaoIndex, estado.quantidade);
         adicionar.textContent = "Adicionado ✓";
         adicionar.classList.add("adicionado");
@@ -380,6 +381,70 @@
     }
     if (elementoQueAbriu) {
       elementoQueAbriu.focus();
+    }
+  }
+
+  function voarProCarrinho(origem, quantidade) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+    const de = origem.getBoundingClientRect();
+    const para = botaoAbrir.getBoundingClientRect();
+    const x0 = de.left + de.width / 2;
+    const y0 = de.top + de.height / 2;
+    const x1 = para.left + para.width / 2;
+    const y1 = para.top + para.height / 2;
+    const cx = (x0 + x1) / 2 - (x1 - x0) * 0.15;
+    const cy = Math.min(y0, y1) - 140;
+    const quantas = Math.min(Math.max(quantidade, 1), 3);
+    for (let i = 0; i < quantas; i++) {
+      const pilula = document.createElement("span");
+      pilula.className = "pilula-voando";
+      pilula.setAttribute("aria-hidden", "true");
+      document.body.appendChild(pilula);
+      const desvio = (i - (quantas - 1) / 2) * 26;
+      const giroFinal = 420 + i * 90;
+      const t0 = performance.now() + i * 90;
+      const duracao = 760;
+      pilula.style.transform = "translate(" + x0 + "px, " + y0 + "px) translate(-50%, -50%) scale(0)";
+      function quadro(agora) {
+        let t = (agora - t0) / duracao;
+        if (t < 0) {
+          requestAnimationFrame(quadro);
+          return;
+        }
+        if (t > 1) {
+          t = 1;
+        }
+        let e = 0;
+        if (t < 0.5) {
+          e = 2 * t * t;
+        } else {
+          e = 1 - Math.pow(-2 * t + 2, 2) / 2;
+        }
+        const u = 1 - e;
+        const x = u * u * x0 + 2 * u * e * (cx + desvio) + e * e * x1;
+        const y = u * u * y0 + 2 * u * e * (cy - Math.abs(desvio)) + e * e * y1;
+        let escala = 1;
+        if (t < 0.15) {
+          escala = t / 0.15;
+        } else {
+          escala = 1 - 0.5 * e;
+        }
+        pilula.style.transform = "translate(" + x + "px, " + y + "px) translate(-50%, -50%) rotate(" + (giroFinal * e) + "deg) scale(" + escala + ")";
+        if (t < 1) {
+          requestAnimationFrame(quadro);
+        } else {
+          pilula.remove();
+          botaoAbrir.classList.remove("recebeu");
+          void botaoAbrir.offsetWidth;
+          botaoAbrir.classList.add("recebeu");
+          contagem.classList.remove("pulo");
+          void contagem.offsetWidth;
+          contagem.classList.add("pulo");
+        }
+      }
+      requestAnimationFrame(quadro);
     }
   }
 

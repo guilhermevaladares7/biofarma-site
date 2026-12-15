@@ -118,6 +118,9 @@
   .botao-carrinho svg { width: 20px; height: 20px; }
   .contagem { position: absolute; top: -6px; right: -6px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--zap); color: #fff; font-size: .75rem; font-weight: 800; display: grid; place-items: center; box-shadow: 0 0 0 2px #fff; }
   .contagem[hidden] { display: none; }
+  .pilula-voando { position: fixed; left: 0; top: 0; z-index: 70; width: 34px; height: 14px; border-radius: 99px; background: linear-gradient(90deg, var(--azul) 50%, var(--azul-escuro) 50%); box-shadow: 0 8px 18px rgba(8, 17, 58, .3), inset 0 3px 0 rgba(255, 255, 255, .28); pointer-events: none; will-change: transform; }
+  .botao-carrinho.recebeu { animation: recebeu .5s var(--curva); }
+  @keyframes recebeu { 0% { transform: none; } 35% { transform: scale(1.14) rotate(-4deg); } 70% { transform: scale(.97); } 100% { transform: none; } }
   .contagem.pulo { animation: pulo .45s ease; }
   @keyframes pulo { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
 

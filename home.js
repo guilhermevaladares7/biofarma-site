@@ -16,24 +16,6 @@
     return menor;
   }
 
-  function descreverPrimeira(produto) {
-    const forma = produto.formas[0];
-    const opcao = forma.opcoes[0];
-    let quantidade = "";
-    if (opcao.rotulo) {
-      quantidade = opcao.rotulo;
-    } else if (forma.unidade === "g") {
-      quantidade = opcao.quantidade + " g";
-    } else {
-      quantidade = opcao.quantidade + " " + forma.unidade;
-    }
-    let uso = "Uso oral";
-    if (forma.nome === "Creme") {
-      uso = "Uso externo";
-    }
-    return quantidade + " · " + uso;
-  }
-
   const grade = document.getElementById("grade-home");
   if (grade && typeof PRODUTOS !== "undefined") {
     const comPreco = PRODUTOS.filter(function (p) {
@@ -240,80 +222,6 @@
       esperaPedido = setTimeout(function () {
         tocar(true);
       }, 450);
-    });
-  }
-
-  const seletor = document.getElementById("formula-rotulo");
-  const campoNome = document.getElementById("nome-rotulo");
-  const etiqueta = document.getElementById("etiqueta");
-  const fotoRotulo = document.getElementById("foto-rotulo");
-  const pedirRotulo = document.getElementById("pedir-rotulo");
-  if (seletor && typeof PRODUTOS !== "undefined") {
-    PRODUTOS.forEach(function (produto) {
-      const opcao = document.createElement("option");
-      opcao.value = produto.id;
-      opcao.textContent = produto.nome;
-      seletor.appendChild(opcao);
-    });
-    seletor.value = "vitamina-d3";
-    document.getElementById("etiqueta-data").textContent = new Date().toLocaleDateString("pt-BR");
-    let temporizador = null;
-
-    function imprimir() {
-      etiqueta.classList.remove("imprimindo");
-      void etiqueta.offsetWidth;
-      etiqueta.classList.add("imprimindo");
-    }
-
-    function atualizar(trocou) {
-      const produto = PRODUTOS.find(function (p) {
-        return p.id === seletor.value;
-      });
-      if (!produto) {
-        return;
-      }
-      const nome = campoNome.value.trim();
-      let mostrado = "Maria Aparecida";
-      if (nome) {
-        mostrado = nome;
-      }
-      document.getElementById("etiqueta-nome").textContent = mostrado;
-      document.getElementById("etiqueta-formula").textContent = produto.nome;
-      document.getElementById("etiqueta-detalhes").textContent = descreverPrimeira(produto);
-      if (trocou) {
-        fotoRotulo.classList.add("trocando");
-        setTimeout(function () {
-          fotoRotulo.src = produto.foto;
-          fotoRotulo.alt = "Pote de " + produto.nome + " da Biofarma";
-          fotoRotulo.classList.remove("trocando");
-        }, 250);
-        imprimir();
-      }
-      let mensagem = "Olá! Quero um orçamento de " + produto.nome + ".";
-      if (nome) {
-        mensagem = "Olá! Sou " + nome + " e quero um orçamento de " + produto.nome + ".";
-      }
-      pedirRotulo.href = window.linkWhatsapp(mensagem);
-    }
-
-    seletor.addEventListener("change", function () {
-      atualizar(true);
-    });
-    campoNome.addEventListener("input", function () {
-      atualizar(false);
-      clearTimeout(temporizador);
-      temporizador = setTimeout(imprimir, 450);
-    });
-    document.getElementById("montar").addEventListener("submit", function (e) {
-      e.preventDefault();
-      window.open(pedirRotulo.href, "_blank", "noopener");
-    });
-    atualizar(false);
-    document.addEventListener("pedido-montado", function (e) {
-      if (seletor.value !== e.detail.produto.id) {
-        seletor.value = e.detail.produto.id;
-        atualizar(true);
-      }
     });
   }
 
